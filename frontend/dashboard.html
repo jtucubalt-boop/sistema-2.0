@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Inventario de Computadoras</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-body">
+  <header>
+    <img src="logo.png" alt="Logo" class="logo">
+    <h1>Inventario de Computadoras</h1>
+    <div id="bienvenida"></div>
+    <button id="logout">Cerrar sesión</button>
+  </header>
+
+  <section class="form-section">
+    <h2>Agregar / Editar Computadora</h2>
+    <form id="formulario">
+      <input type="hidden" id="id">
+      <input type="text" id="nombre" placeholder="Nombre" required>
+      <input type="text" id="marca" placeholder="Marca" required>
+      <input type="number" id="almacenamiento" placeholder="Almacenamiento (GB)" required>
+      <input type="number" id="ram" placeholder="RAM (GB)" required>
+      <input type="text" id="descripcion" placeholder="Descripción" required>
+      <select id="estado" required>
+        <option value="">Estado</option>
+        <option value="Disponible">Disponible</option>
+        <option value="En uso">En uso</option>
+        <option value="Reparación">Reparación</option>
+      </select>
+      <button type="submit">Guardar</button>
+    </form>
+  </section>
+
+  <section class="table-section">
+    <h2>Listado de Computadoras</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Marca</th>
+          <th>Almacenamiento</th>
+          <th>RAM</th>
+          <th>Descripción</th>
+          <th>Estado</th>
+          <th>Fecha</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="tabla-body"></tbody>
+    </table>
+    <button id="exportar-pdf">Exportar a PDF</button>
+  </section>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
+
+</body>
+</html>

@@ -1,0 +1,113 @@
+/* Colores base */
+:root {
+  --azul: #1e3a8a;
+  --rojo: #b91c1c;
+  --gris: #f3f4f6;
+  --trigo: #f5deb3;
+  --texto: #333;
+}
+
+/* Reset básico */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: var(--gris);
+  color: var(--texto);
+}
+
+/* Login */
+.login-body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(to right, var(--azul), var(--trigo));
+}
+
+.login-container {
+  background-color: white;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+  text-align: center;
+  width: 300px;
+}
+
+.logo {
+  width: 80px;
+  margin-bottom: 1rem;
+}
+
+input {
+  width: 100%;
+  padding: 0.5rem;
+  margin: 0.5rem 0;
+  border: 1px solid var(--azul);
+  border-radius: 5px;
+}
+
+button {
+  background-color: var(--azul);
+  color: white;
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: var(--rojo);
+}
+
+.error {
+  color: var(--rojo);
+  font-size: 0.9rem;
+}
+
+/* Dashboard */
+.dashboard-body {
+  padding: 1rem;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--azul);
+  color: white;
+  padding: 1rem;
+  border-radius: 0 0 10px 10px;
+}
+
+header .logo {
+  width: 50px;
+}
+
+.form-section, .table-section {
+  margin: 2rem 0;
+  background-color: white;
+  padding: 1rem;
+  border-radius: 10px;
+  box-shadow: 0 0 5px rgba(0,0,0,0.1);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+th, td {
+  border: 1px solid var(--trigo);
+  padding: 0.5rem;
+  text-align: left;
+}
+
+th {
+  background-color: var(--trigo);
+}
+
+#logout, #exportar-pdf {
+  margin-top: 1rem;
+  background-color: var(--rojo);
+}
