@@ -21,3 +21,10 @@ router.post('/logout', (req, res) => {
 });
 
 module.exports = router;
+router.get('/usuario-logueado', (req, res) => {
+  if (req.session.usuario) {
+    res.send(req.session.usuario);
+  } else {
+    res.status(401).send('No autorizado');
+  }
+});

@@ -11,12 +11,18 @@ router.get('/computadoras', async (req, res) => {
 router.post('/computadoras', async (req, res) => {
   if (!req.session.usuario) return res.status(401).send('No autorizado');
   const { nombre, marca, almacenamiento, ram, descripcion, estado } = req.body;
-  await pool.query(
-    'INSERT INTO computadoras (nombre, marca, almacenamiento, ram, descripcion, estado) VALUES ($1, $2, $3, $4, $5, $6)',
-    [nombre, marca, almacenamiento, ram, descripcion, estado]
-  );
-  res.status(201).send('Computadora agregada');
+  try {
+    await pool.query(
+      'INSERT INTO computadoras (nombre, marca, almacenamiento, ram, descripcion, estado, fecha) VALUES ($1, $2, $3, $4, $5, $6, NOW())',
+      [nombre, marca, almacenamiento, ram, descripcion, estado]
+    );
+    res.status(201).send('Computadora agregada');
+  } catch (err) {
+    console.error('❌ Error al guardar computadora:', err);
+    res.status(500).send('Error interno');
+  }
 });
+
 
 router.put('/computadoras/:id', async (req, res) => {
   if (!req.session.usuario) return res.status(401).send('No autorizado');

@@ -4,7 +4,9 @@ CREATE TABLE IF NOT EXISTS usuarios (
   clave TEXT NOT NULL
 );
 
-CREATE TABLE IF NOT EXISTS computadoras (
+DROP TABLE IF EXISTS computadoras;
+
+CREATE TABLE computadoras (
   id SERIAL PRIMARY KEY,
   nombre TEXT,
   marca TEXT,
@@ -12,11 +14,8 @@ CREATE TABLE IF NOT EXISTS computadoras (
   ram INTEGER,
   descripcion TEXT,
   estado TEXT,
-  fecha TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  fecha TIMESTAMP DEFAULT NOW()
 );
-INSERT INTO usuarios (usuario, clave) VALUES ('admin', '1234');
 
-INSERT INTO computadoras (nombre, marca, almacenamiento, ram, descripcion, estado)
-VALUES
-('Laptop A', 'Dell', 512, 16, 'Equipo de oficina', 'Disponible'),
-('Laptop B', 'HP', 256, 8, 'Equipo de soporte', 'En uso');
+SELECT * FROM computadoras;
+
