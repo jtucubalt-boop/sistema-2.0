@@ -18,4 +18,8 @@ CREATE TABLE computadoras (
 );
 
 SELECT * FROM computadoras;
+INSERT INTO usuarios (usuario, clave)
+VALUES ('Juan', '2025');
+
+
 
