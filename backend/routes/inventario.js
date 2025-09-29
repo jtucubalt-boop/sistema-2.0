@@ -18,11 +18,10 @@ router.post('/computadoras', async (req, res) => {
     );
     res.status(201).send('Computadora agregada');
   } catch (err) {
-    console.error('❌ Error al guardar computadora:', err);
+    console.error('Error al guardar computadora:', err);
     res.status(500).send('Error interno');
   }
 });
-
 
 router.put('/computadoras/:id', async (req, res) => {
   if (!req.session.usuario) return res.status(401).send('No autorizado');

@@ -7,24 +7,32 @@ router.get('/exportar-pdf', async (req, res) => {
   const browser = await puppeteer.launch();
   const page = await browser.newPage();
 
-  // Carga tu HTML directamente
+  const fuentePath = `file://${path.join(__dirname, '../fonts/NotoSans-Regular.ttf')}`;
+
   await page.setContent(`
     <html>
       <head>
         <meta charset="UTF-8">
         <style>
-          body { font-family: 'Arial', sans-serif; }
+          @font-face {
+            font-family: 'NotoSans';
+            src: url('${fuentePath}') format('truetype');
+          }
+          body {
+            font-family: 'NotoSans', sans-serif;
+            font-size: 14px;
+          }
         </style>
       </head>
       <body>
-        <h1>Inventario de Computadoras</h1>
-        <p>juan pablo | dell | 16 GB | laptop del lab 1 | En uso | 29/05/2023</p>
-        <p>leonel | hp | 8 GB | computadora del lab 2 | Disponible | 29/05/2023</p>
+        <h1>Inventario</h1>
+        <p>Texto limpio: Leonel, reparacion, nandú, util, accion</p>
       </body>
     </html>
   `);
 
-  const pdfBuffer = await page.pdf({ format: 'A4' }); // ✅ esta línea es clave
+  const pdfBuffer = await page.pdf({ format: 'A4', printBackground: true });
+
   await browser.close();
 
   res.setHeader('Content-Type', 'application/pdf');
@@ -33,4 +41,3 @@ router.get('/exportar-pdf', async (req, res) => {
 });
 
 module.exports = router;
-

@@ -1,4 +1,4 @@
-// 🔐 BLOQUE DE LOGIN
+// BLOQUE DE LOGIN
 document.addEventListener('DOMContentLoaded', () => {
   const loginForm = document.getElementById('login-form');
   if (loginForm) {
@@ -16,19 +16,26 @@ document.addEventListener('DOMContentLoaded', () => {
       if (res.ok) {
         window.location.href = 'dashboard.html';
       } else {
-        document.getElementById('login-error').textContent = '❌ Usuario o contraseña incorrectos';
+        document.getElementById('login-error').textContent = 'Usuario o contraseña incorrectos';
       }
     });
   }
 });
 
-// 🖥️ BLOQUE DE DASHBOARD
+// BLOQUE DE DASHBOARD
 document.addEventListener('DOMContentLoaded', () => {
   const bienvenida = document.getElementById('bienvenida');
   const formulario = document.getElementById('formulario');
   const tablaBody = document.getElementById('tabla-body');
   const logoutBtn = document.getElementById('logout');
   const exportarBtn = document.getElementById('exportar-pdf');
+  const imprimirBtn = document.getElementById('imprimir-pagina');
+if (imprimirBtn) {
+  imprimirBtn.addEventListener('click', () => {
+    window.print();
+  });
+}
+
 
   if (bienvenida) {
     fetch('/usuario-logueado')
@@ -92,7 +99,7 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('id').value = '';
         cargarComputadoras();
       } else {
-        alert('❌ Error al guardar');
+        alert('Error al guardar');
       }
     });
   }

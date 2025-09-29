@@ -21,6 +21,16 @@ router.get('/exportar-pdf', (req, res) => {
 
   const computadoras = [
     // tus datos aquí
+    // Ejemplo:
+    // {
+    //   nombre: 'Leonel',
+    //   marca: 'HP',
+    //   almacenamiento: 512,
+    //   ram: 8,
+    //   ubicacion: 'Lab 2',
+    //   estado: 'Disponible',
+    //   fecha: '29/05/2023'
+    // }
   ];
 
   computadoras.forEach(comp => {
